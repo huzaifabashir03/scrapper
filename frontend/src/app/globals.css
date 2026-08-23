@@ -1,0 +1,349 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #18211d;
+  --paper: #f2f0e9;
+  --line: #c8c9bb;
+  --lime: #d8f36a;
+  --muted: #68716a;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "Space Grotesk", sans-serif;
+}
+button,
+input {
+  font: inherit;
+}
+.page-shell {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 32px;
+}
+.site-header {
+  height: 88px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 19px;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: var(--ink);
+  color: var(--lime);
+  font:
+    500 11px "DM Mono",
+    monospace;
+}
+.telegram-link,
+.apply-link {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+.telegram-link:hover,
+.apply-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hero {
+  padding: 74px 0 62px;
+  max-width: 720px;
+}
+.eyebrow,
+.site-footer,
+.source-badge,
+time {
+  font:
+    500 11px "DM Mono",
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.eyebrow {
+  color: #728516;
+  margin: 0 0 20px;
+}
+h1 {
+  font-size: clamp(46px, 7vw, 84px);
+  line-height: 0.96;
+  letter-spacing: -0.065em;
+  margin: 0;
+  font-weight: 600;
+}
+h1 em {
+  color: #6c762c;
+  font-style: normal;
+}
+.tagline {
+  color: var(--muted);
+  max-width: 430px;
+  line-height: 1.6;
+  margin: 24px 0 0;
+  font-size: 16px;
+}
+.toolbar {
+  border-top: 1px solid var(--line);
+  padding: 19px 0 22px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.search-box {
+  background: #fff;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 14px;
+  flex: 1 1 300px;
+  max-width: 450px;
+}
+.search-box input {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  margin: 0 10px;
+  color: var(--ink);
+}
+.search-box input::placeholder {
+  color: #899088;
+}
+.search-mark {
+  font:
+    500 19px "DM Mono",
+    monospace;
+  color: #87922f;
+  transform: rotate(-45deg);
+}
+kbd {
+  color: #899088;
+  font:
+    11px "DM Mono",
+    monospace;
+  white-space: nowrap;
+}
+.tag-row {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.tag {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 8px 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.tag:hover,
+.tag.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--lime);
+}
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.results-heading p {
+  margin: 0;
+}
+.results-heading strong {
+  color: var(--ink);
+}
+.loading {
+  color: #83922e;
+  font:
+    11px "DM Mono",
+    monospace;
+}
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+.job-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  min-height: 275px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.job-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 5px 5px 0 var(--lime);
+}
+.card-topline,
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.card-topline time {
+  color: #98a098;
+  font-size: 10px;
+}
+.source-badge {
+  color: #77851e;
+  background: #eef6cd;
+  padding: 6px 8px;
+  font-size: 9px;
+}
+.job-card h2 {
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin: 25px 0 7px;
+}
+.company {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.description {
+  color: #68716a;
+  font-size: 12px;
+  line-height: 1.45;
+  margin: 18px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.card-footer {
+  margin-top: auto;
+  align-items: end;
+  padding-top: 20px;
+}
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.card-tags span {
+  color: var(--muted);
+  border: 1px solid #dfe0d7;
+  padding: 4px 6px;
+  font:
+    10px "DM Mono",
+    monospace;
+}
+.apply-link {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.empty-state {
+  border: 1px dashed var(--line);
+  padding: 70px 20px;
+  text-align: center;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+.empty-state strong {
+  color: var(--ink);
+}
+.empty-state span {
+  font-size: 13px;
+}
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 38px 0 60px;
+  font:
+    11px "DM Mono",
+    monospace;
+}
+.pagination button {
+  border: 1px solid var(--line);
+  background: transparent;
+  padding: 10px 13px;
+  cursor: pointer;
+  font-size: 11px;
+}
+.pagination button:not(:disabled):hover {
+  background: var(--ink);
+  color: var(--lime);
+}
+.pagination button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.site-footer {
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 0 25px;
+  color: #899088;
+  font-size: 9px;
+}
+@media (max-width: 900px) {
+  .job-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .page-shell {
+    padding: 0 18px;
+  }
+  .site-header {
+    height: 70px;
+  }
+  .telegram-link {
+    font-size: 11px;
+  }
+  .hero {
+    padding: 55px 0 48px;
+  }
+  .job-grid {
+    grid-template-columns: 1fr;
+  }
+  .toolbar {
+    align-items: stretch;
+  }
+  .search-box {
+    max-width: none;
+  }
+  .tag-row {
+    width: 100%;
+  }
+  .site-footer {
+    margin-top: 35px;
+  }
+}

@@ -1,9 +1,12 @@
+import logging
 from html import escape
 
 import httpx
 
 from app.core.config import settings
 from app.schemas.job import JobCreate
+
+logger = logging.getLogger(__name__)
 
 
 class TelegramService:
@@ -21,6 +24,7 @@ class TelegramService:
 
     async def send_job_alert(self, job: JobCreate) -> bool:
         if not self.token or not self.chat_id:
+            logger.error("Telegram alert skipped: credentials are not configured")
             return False
 
         payload = {
@@ -39,7 +43,8 @@ class TelegramService:
                 response = await self.client.post(url, json=payload)
             response.raise_for_status()
             return bool(response.json().get("ok"))
-        except (httpx.HTTPError, ValueError):
+        except (httpx.HTTPError, ValueError) as error:
+            logger.error("Telegram alert failed: %s", type(error).__name__)
             return False
 
     @staticmethod

@@ -1,3 +1,4 @@
+import logging
 from urllib.parse import urlparse
 
 from sqlalchemy import select
@@ -10,6 +11,8 @@ from app.schemas.job import JobCreate
 from app.scrapers.rss_scraper import RSSScraper
 from app.services.telegram import TelegramService
 
+logger = logging.getLogger(__name__)
+
 
 async def run_scraping_pipeline(db: AsyncSession) -> dict[str, int]:
     fetched = 0
@@ -20,7 +23,11 @@ async def run_scraping_pipeline(db: AsyncSession) -> dict[str, int]:
 
     for feed_url in settings.RSS_FEEDS:
         source_name = urlparse(feed_url).netloc or feed_url
-        jobs = await scraper.fetch_and_parse(feed_url, source_name)
+        try:
+            jobs = await scraper.fetch_and_parse(feed_url, source_name)
+        except Exception:
+            logger.exception("RSS feed failed: %s", feed_url)
+            continue
         fetched += len(jobs)
 
         for job_data in jobs:

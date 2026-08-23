@@ -13,7 +13,12 @@ jobs:
         env:
           FASTAPI_URL: ${{ secrets.FASTAPI_URL }}
           PIPELINE_SECRET_KEY: ${{ secrets.PIPELINE_SECRET_KEY }}
-        run: >-
-          curl --fail-with-body --request POST
-          "${FASTAPI_URL}/api/v1/pipeline/run"
-          --header "X-API-KEY: ${PIPELINE_SECRET_KEY}"
+        run: |
+          status=$(curl --silent --show-error --output response.json --write-out "%{http_code}" --request POST \
+            "${FASTAPI_URL}/api/v1/pipeline/run" \
+            --header "X-API-KEY: ${PIPELINE_SECRET_KEY}")
+          cat response.json
+          if [ "$status" != "200" ]; then
+            echo "Pipeline request returned HTTP $status"
+            exit 1
+          fi

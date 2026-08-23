@@ -1,6 +1,7 @@
 from math import ceil
 from secrets import compare_digest
 
+import httpx
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -68,8 +69,9 @@ async def require_pipeline_key(
         or not compare_digest(api_key, settings.PIPELINE_SECRET_KEY)
     ):
         raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
+            status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid pipeline key",
+            headers={"WWW-Authenticate": "ApiKey"},
         )
 
 
@@ -78,3 +80,36 @@ async def run_pipeline(
     db: AsyncSession = Depends(get_db),
 ) -> dict[str, int]:
     return await run_scraping_pipeline(db)
+
+
+@router.get("/test-telegram", dependencies=[Depends(require_pipeline_key)])
+async def test_telegram() -> dict[str, object]:
+    if not settings.TELEGRAM_BOT_TOKEN or not settings.TELEGRAM_CHAT_ID:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID are required",
+        )
+
+    url = (
+        "https://api.telegram.org/bot"
+        f"{settings.TELEGRAM_BOT_TOKEN}/sendMessage"
+    )
+    payload = {
+        "chat_id": settings.TELEGRAM_CHAT_ID,
+        "text": "🚀 <b>Job Radar</b>: Telegram credentials verified successfully!",
+        "parse_mode": "HTML",
+    }
+    try:
+        async with httpx.AsyncClient(timeout=30.0) as client:
+            response = await client.post(url, json=payload)
+    except httpx.RequestError as error:
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail=f"Telegram network error: {type(error).__name__}",
+        ) from error
+
+    try:
+        body = response.json()
+    except ValueError:
+        body = response.text
+    return {"status_code": response.status_code, "body": body}
