@@ -1,0 +1,19 @@
+name: Run scraper pipeline
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger scraping pipeline
+        env:
+          FASTAPI_URL: ${{ secrets.FASTAPI_URL }}
+          PIPELINE_SECRET_KEY: ${{ secrets.PIPELINE_SECRET_KEY }}
+        run: >-
+          curl --fail-with-body --request POST
+          "${FASTAPI_URL}/api/v1/pipeline/run"
+          --header "X-API-KEY: ${PIPELINE_SECRET_KEY}"
